@@ -7,6 +7,10 @@ program cannot drift on how a check is recorded or scored.
 
 - `vcr_core/schema/vcr-v0.1.schema.json` — the frozen VCR v0.1 JSON Schema (canonical copy).
 - `vcr_core.build_record(...)` assembles a record. `validate_base(record)` checks it with the `validate` extra.
+- `validate_base` checks shape only. `subject_matches(record, path)` in the opt-in
+  `vcr_core.verify` module compares a subject's digest with the real file, and its
+  `record_digest(record)` gives a digest to keep apart from the record, which exposes a later
+  edit to any field. Neither is a signature.
 - `vcr_core.Verdict` holds the outcome. `ENFORCED_CLASSES`, `RESULT_VALUES`, `POLARITIES`,
   `SUBJECT_KINDS`, and `CHECK_CATEGORIES` are the value sets.
 - `vcr_core.score_ees(rows)` — EES = TPR − FPR (Youden's J). Blocking everything scores 0
