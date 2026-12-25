@@ -11,8 +11,8 @@ existing VCR v0.1 surface changes.
   `tests/test_distribution.py`. `import vcr_core` must not import `vcr_core.partial`.
 - Runtime is pure stdlib (Python >= 3.12). `jsonschema` may be used only in tests.
 - `make check` must pass (ruff check, ruff format --check, mypy --strict over vcr_core and tests,
-  pytest, build). uv must be 0.13.9 or any later 0.13.x (`required-version` in
-  `pyproject.toml`); then `make setup` creates `.venv` and `make check` runs everything.
+  pytest, build). Use uv 0.13.9 or newer (`pyproject.toml` accepts 0.13.0 through
+  `required-version`); then `make setup` creates `.venv` and `make check` runs everything.
 - Typing: `unknown`-style narrowing (`object` + isinstance) over `Any`; string `Literal` unions,
   no `enum`. Errors are raised, never swallowed.
 - All fixtures are original synthetic content. No real hosts, keys, names or emails

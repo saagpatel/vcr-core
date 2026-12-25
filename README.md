@@ -38,9 +38,9 @@ v0.1 validators reject the new kinds. Previously valid v0.1 records still valida
 
 ## Build and test
 
-Use `make` and **uv 0.13.9 or any later 0.13.x**. The checkout selects Python 3.15.0
-via `.python-version`. uv can download it during setup. The repo pins uv
-(`required-version = ">=0.13.9,<0.14"` in `pyproject.toml`).
+Use `make` and **uv 0.13.9 or newer**. The checkout selects Python 3.15
+via `.python-version`. uv can download it during setup. The repo sets the
+oldest accepted uv (`required-version = ">=0.13.0"` in `pyproject.toml`).
 CI runs exactly 0.13.9. Check yours with `uv --version`; see the
 [uv install docs](https://docs.astral.sh/uv/) if you need to install or upgrade.
 
