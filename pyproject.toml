@@ -43,7 +43,7 @@ include = ["vcr_core/", "tests/", "scripts/", "README.md", "LICENSE", "pyproject
 testpaths = ["tests"]
 
 [tool.uv]
-# Dependabot brings its own uv (0.13.7 in December 2026). A higher floor stops its updates.
+# Dependabot brings its own uv (0.13.7 in December 2026). A higher floor would stop its Python updates, security ones included.
 required-version = ">=0.13.0"
 
 [tool.ruff]
