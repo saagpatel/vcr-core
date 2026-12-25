@@ -55,7 +55,7 @@ not count, and leave out rows that have no result.
   notice a later edit. Neither is a signature.
 - `vcr_core.partial`, an opt-in package that `import vcr_core` does not load. It records and
   replays HTTP-style response bodies that arrive in pieces and may stop midway, byte for byte, in
-  its own file format (`vcr-partial-stream/v1`, `*.pcas.json`). 30 synthetic example recordings
+  its own file format (`*.pcas.json`, described in the README). 30 synthetic example recordings
   ship with it (`iter_fixtures()`): 10 split characters, 10 cut events and 10 early closes.
   `python -m vcr_core.partial` has the commands `count`, `validate`, `inspect` and `serve`.
 - `SUBJECT_KINDS` and `CHECK_CATEGORIES`, the allowed values for a record's subject kind and check
