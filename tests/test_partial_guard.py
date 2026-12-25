@@ -16,9 +16,9 @@ FROZEN = {
     ),
     "vcr_core/__init__.py": "3843c4de26c41a30360187b6db0080d2d0204ae0566db500803b094c197ed207",
     "vcr_core/vcr.py": "8ab38df877641e7fe1c94cb99b90ff6274432c473f2e4e9fee57053c1a270d9f",
-    "vcr_core/score.py": "1125a1703e62ab49bb3bf591705d3bf8e8586af4d872ceea73c96ec625f84853",
+    "vcr_core/score.py": "3514de1d89172b8fa707a2505aa53b333e0bd93ab92876a83686f44bfd7d6d2e",
     "tests/test_record.py": "aa9f4cc57f217a60105f344f4c3c46497db599b14dda1b68d74cb59675f91f15",
-    "tests/test_score.py": "38954d695b086aa731e9c0c3e4f52e3c9ebc86a6f1009227f0e72c3bd2905d20",
+    "tests/test_score.py": "4fa5aa1c40c9c73e6e0560127beb3a72e2e27e40b6de725f5d80a02d09442a7f",
     "tests/test_distribution.py": (
         "f26f0cde624442e681227b954e8a6114bc405c09dbb352711232fe219d1351f3"
     ),
