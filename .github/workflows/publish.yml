@@ -9,13 +9,13 @@ on:
 permissions:
   contents: read
 
+# uv resolves the build backend outside uv.lock, so every build here gets the locked
+# versions and hashes. The same tag then builds the same files later too. Tests run other
+# people's code, so they get a machine of their own: only the build tool ever runs next to
+# the files we publish, and only the last job can ask PyPI for permission to upload.
 jobs:
-  publish:
+  test:
     runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,16 +26,66 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.13.9
+          enable-cache: false
+      - name: Test with locked dependencies and locked build tools
+        run: |
+          uv export --locked --only-group build --quiet --output-file "$RUNNER_TEMP/build-constraints.txt"
+          uv sync --locked --group build --no-install-project
+          uv pip install --python .venv/bin/python --no-build-isolation --no-deps .
+          # Some tests run uv build themselves.
+          UV_BUILD_CONSTRAINT="$RUNNER_TEMP/build-constraints.txt" UV_REQUIRE_HASHES=1 \
+            .venv/bin/python -m pytest -q
+
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      sums: ${{ steps.sums.outputs.sums }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.9
+          enable-cache: false
       - name: Verify tag matches package version
         env:
           TAG_NAME: ${{ github.ref_name }}
         run: python -c 'import os, tomllib; from pathlib import Path; version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]; expected = f"v{version}"; actual = os.environ["TAG_NAME"]; assert actual == expected, f"tag {actual!r} does not match package version {expected!r}"'
-      - run: uv sync --locked
-      - run: uv run --locked pytest -q
-      # uv build resolves the build backend outside uv.lock, so hand it the locked
-      # versions and hashes. The same tag then builds the same files later too.
       - name: Build with the locked build tools
         run: |
           uv export --locked --only-group build --quiet --output-file "$RUNNER_TEMP/build-constraints.txt"
-          uv build --build-constraints "$RUNNER_TEMP/build-constraints.txt" --require-hashes
+          uv build --build-constraints "$RUNNER_TEMP/build-constraints.txt" --require-hashes \
+            --no-create-gitignore --out-dir dist
+      - name: Record the hashes the publish job must see
+        id: sums
+        run: |
+          { echo "sums<<END"; (cd dist && sha256sum -- *); echo "END"; } | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Check the files against the hashes from the build job
+        env:
+          SUMS: ${{ needs.build.outputs.sums }}
+        run: |
+          test -n "$SUMS"
+          test "$(cd dist && sha256sum -- *)" = "$SUMS"
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
