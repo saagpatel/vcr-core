@@ -22,7 +22,7 @@ Run `make check` for dependency-lock, lint, format, type, test, and distribution
 
 - The v0.1 schema is frozen; do not change its contract without an owner decision.
 - The core runtime has no third-party dependencies; `jsonschema` remains optional.
-- The package version (`0.2.0`) and schema version (`v0.1`) are separate version domains.
+- The package version (`0.3.0`) and schema version (`v0.1`) are separate version domains.
 
 # Delivery
 

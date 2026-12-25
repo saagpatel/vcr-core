@@ -1,6 +1,6 @@
 [project]
 name = "vcr-core"
-version = "0.2.0"
+version = "0.3.0"
 description = "The shared spine for the Verified-Check Record (VCR v0.1) program: schema, verdict vocabulary, record builder, and the EES metric. Imported by The Enforcement Gap (N2) and HarnessBench."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -46,7 +46,7 @@ include = ["vcr_core/", "tests/", "scripts/", "README.md", "LICENSE", "pyproject
 testpaths = ["tests"]
 
 [tool.uv]
-# Dependabot brings its own uv (0.13.7 in December 2026). A higher floor stops its updates.
+# Dependabot brings its own uv (0.13.7 in December 2026). A higher floor would stop its Python updates, security ones included.
 required-version = ">=0.13.0"
 
 [tool.ruff]
