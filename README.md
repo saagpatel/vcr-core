@@ -35,7 +35,7 @@ v0.1 validators reject the new kinds. Previously valid v0.1 records still valida
 
 ## Build and test
 
-Use `make` and **uv 0.13.9 or newer**. The checkout selects Python 3.15.0
+Use `make` and **uv 0.13.9 or newer**. The checkout selects Python 3.15
 via `.python-version`. uv can download it during setup. The repo sets the
 oldest accepted uv (`required-version = ">=0.13.9"` in `pyproject.toml`).
 CI runs exactly 0.13.9. Check yours with `uv --version`; see the
