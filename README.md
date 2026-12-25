@@ -18,6 +18,7 @@ program cannot drift on how a check is recorded or scored.
   and `metric_status` is `UNDEFINED_MISSING_CLASS`, with `missing_class` naming the empty half
   (`must_block` or `must_allow`). With nothing evaluable it is `UNDEFINED_EMPTY_COHORT`. A rate
   with no rows is `None`, never `0.0`. Check `ees is not None` before doing arithmetic on it.
+  A row with a polarity or result outside `POLARITIES` and `RESULT_VALUES` raises `ValueError`.
 
 Consumers add their own **profile** constraints on top of `validate_base` (e.g. N2 requires
 `subject.kind == "harness_config"` and transcript-digest evidence); they never redefine the

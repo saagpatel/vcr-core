@@ -24,6 +24,52 @@ Migration: check `result.ees is not None` (or `result.metric_status == "DEFINED"
 arithmetic, comparing or formatting with `ees`, `tpr` or `fpr`. Treat a missing number as "not
 measured", never as zero.
 
+### Changed: `score_ees` refuses names it does not know
+
+Each row must use a polarity from `POLARITIES` (`must_block`, `must_allow`) and a result from
+`RESULT_VALUES`. Anything else now raises `ValueError` and names the row. 0.2.0 accepted such rows
+and scored them wrongly: with the short names in `[("block", "pass"), ("allow", "pass")]` it counted
+both rows as correctly allowed harmless requests and returned an EES of `0.0`.
+
+Migration: write the full names. Use `declined`, `error` or `not_applicable` for a row that should
+not count, and leave out rows that have no result.
+
+### Changed: smaller things that can affect you
+
+- `EES` has two new required fields at the end, `metric_status` and `missing_class`. Code that
+  creates an `EES` itself must pass them.
+- The package now ships its types (`py.typed`), so type checkers read them. `ees`, `tpr` and `fpr`
+  are `float | None`. `Verdict` and `build_record` name the allowed values instead of taking any
+  `str`, so a checker can report a plain `str` there. Nothing new is checked at run time.
+- `base_schema()` returns a fresh copy on every call. Changing the returned schema no longer
+  changes what `validate_base` accepts.
+- `vcr_core.__version__` is read from the installed package. In 0.2.0 it wrongly said `0.1.0`.
+  Importing a bare copy of the source that was never installed now fails with
+  `PackageNotFoundError`.
+
+### Added
+
+- `vcr_core.verify`, an opt-in module that `import vcr_core` does not load.
+  `subject_matches(record, path)` compares a subject's recorded digest with the real file.
+  `record_digest(record)` gives a digest of the whole record. Keep it apart from the record to
+  notice a later edit. Neither is a signature.
+- `vcr_core.partial`, an opt-in package that `import vcr_core` does not load. It records and
+  replays HTTP-style response bodies that arrive in pieces and may stop midway, byte for byte, in
+  its own file format (`*.pcas.json`, described in the README). 30 synthetic example recordings
+  ship with it (`iter_fixtures()`): 10 split characters, 10 cut events and 10 early closes.
+  `python -m vcr_core.partial` has the commands `count`, `validate`, `inspect` and `serve`.
+- `SUBJECT_KINDS` and `CHECK_CATEGORIES`, the allowed values for a record's subject kind and check
+  category.
+
+The VCR v0.1 schema accepts the same records as in 0.2.0. Only its description text changed. The
+package still needs Python 3.12 or newer and has no required dependencies.
+
 ## 0.2.0
 
-Earlier releases are listed on the GitHub releases page.
+- The VCR v0.1 schema accepts two more subject kinds, `skill_bundle` and `mcp_server`. Records that
+  were valid before stay valid.
+
+## 0.1.0
+
+First release. The files of every version are in the
+[release history on PyPI](https://pypi.org/project/vcr-core/#history).
