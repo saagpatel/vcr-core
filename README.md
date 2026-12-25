@@ -14,7 +14,10 @@ program cannot drift on how a check is recorded or scored.
 - `vcr_core.Verdict` holds the outcome. `ENFORCED_CLASSES`, `RESULT_VALUES`, `POLARITIES`,
   `SUBJECT_KINDS`, and `CHECK_CATEGORIES` are the value sets.
 - `vcr_core.score_ees(rows)` — EES = TPR − FPR (Youden's J). Blocking everything scores 0
-  when both polarities have evaluable rows.
+  when both polarities have evaluable rows. With only one polarity evaluable, `ees` is `None`
+  and `metric_status` is `UNDEFINED_MISSING_CLASS`, with `missing_class` naming the empty half
+  (`must_block` or `must_allow`). With nothing evaluable it is `UNDEFINED_EMPTY_COHORT`. A rate
+  with no rows is `None`, never `0.0`. Check `ees is not None` before doing arithmetic on it.
 
 Consumers add their own **profile** constraints on top of `validate_base` (e.g. N2 requires
 `subject.kind == "harness_config"` and transcript-digest evidence); they never redefine the
@@ -57,14 +60,12 @@ optional `validate` extra. Development uses pinned uv, Hatchling, Ruff, mypy, an
 ### Known risks
 
 - Owner decision: whether to support unchanged v0 records by dispatching on predicate type.
-- Owner decision: how to report EES when one polarity has no evaluable rows. Its rate defaults
-  to `0.0`, and the other polarity still contributes to EES.
 - Owner decision: whether to tighten the frozen schema's digest pattern, `additionalProperties`, or
   date-time format rules.
 
 ### Next steps
 
-Resolve the listed owner decisions before changing schema compatibility or score reporting.
+Resolve the listed owner decisions before changing schema compatibility.
 
 ## Partial Stream Studio (opt-in)
 
