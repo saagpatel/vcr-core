@@ -28,6 +28,9 @@ validate = ["jsonschema>=4.21"]
 
 [dependency-groups]
 dev = ["vcr-core[validate]", "pytest>=9.1.1", "ruff>=0.17.0", "mypy>=2.4.0"]
+# Only here so uv.lock holds the build tool and everything it needs, with hashes.
+# The release workflow builds from those pins. Keep it equal to build-system.requires.
+build = ["hatchling==1.32.0"]
 
 [build-system]
 requires = ["hatchling==1.32.0"]
