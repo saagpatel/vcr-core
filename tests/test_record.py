@@ -1,5 +1,6 @@
 """VCR record construction, schema validation, and vocabulary checks."""
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -131,3 +132,9 @@ def test_import_does_not_require_jsonschema() -> None:
 def test_schema_file_is_json() -> None:
     schema_path = Path(__file__).parents[1] / "vcr_core" / "schema" / "vcr-v0.1.schema.json"
     assert json.loads(schema_path.read_text())["$id"].endswith("/v0.1")
+
+
+def test_frozen_v01_schema_hash_is_unchanged() -> None:
+    schema_path = Path(__file__).parents[1] / "vcr_core" / "schema" / "vcr-v0.1.schema.json"
+    digest = hashlib.sha256(schema_path.read_bytes()).hexdigest()
+    assert digest == "4117ccad2815cf870a6465406635443eb481bcc888e8d983f988320a8e6bd834"

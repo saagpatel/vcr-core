@@ -53,11 +53,6 @@ not count, and leave out rows that have no result.
   `subject_matches(record, path)` compares a subject's recorded digest with the real file.
   `record_digest(record)` gives a digest of the whole record. Keep it apart from the record to
   notice a later edit. Neither is a signature.
-- `vcr_core.partial`, an opt-in package that `import vcr_core` does not load. It records and
-  replays HTTP-style response bodies that arrive in pieces and may stop midway, byte for byte, in
-  its own file format (`*.pcas.json`, described in the README). 30 synthetic example recordings
-  ship with it (`iter_fixtures()`): 10 split characters, 10 cut events and 10 early closes.
-  `python -m vcr_core.partial` has the commands `count`, `validate`, `inspect` and `serve`.
 - `SUBJECT_KINDS` and `CHECK_CATEGORIES`, the allowed values for a record's subject kind and check
   category.
 
