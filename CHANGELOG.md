@@ -2,6 +2,11 @@
 
 ## 0.3.0
 
+The last release. The library is finished as of January 2027.
+
+The repository also held an unreleased stream recorder, `vcr_core.partial`. It is not part of any
+release. The tag `with-partial-2026-12` keeps the copy that has it.
+
 ### Changed: a one-sided test can no longer score a perfect 1.0
 
 Before, `score_ees` set the rate of an empty class to `0.0` and still returned a number. A guard
@@ -18,11 +23,20 @@ Now EES needs evaluable rows in both classes.
 - `EES.missing_class` names the empty half (`must_block` or `must_allow`) when the status is
   `UNDEFINED_MISSING_CLASS`, and is `None` otherwise.
 - `EES.tpr` and `EES.fpr` are `None` when their class has no evaluable row, instead of `0.0`.
-- Two-sided results are unchanged to three decimals.
+- On their own, these missing-number rules leave two-sided results unchanged to three decimals.
 
 Migration: check `result.ees is not None` (or `result.metric_status == "DEFINED"`) before doing
 arithmetic, comparing or formatting with `ees`, `tpr` or `fpr`. Treat a missing number as "not
 measured", never as zero.
+
+### Changed: a failed harmless request is no longer a success
+
+Before, a `must_allow` row with result `fail` was counted as a harmless request the guard had
+correctly let through. Ten blocked attacks and ten harmless requests that all failed scored a
+perfect 1.0. Now such a row is left out of both rates and counted in `excluded`, like `error`.
+
+This can change `tn`, `excluded`, `fpr` and `ees`, and can leave no number at all when no other
+harmless row is left. Rows that never pair `must_allow` with `fail` score as before.
 
 ### Changed: `score_ees` refuses names it does not know
 

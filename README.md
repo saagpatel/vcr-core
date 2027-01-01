@@ -1,5 +1,9 @@
 # vcr-core
 
+**Finished January 2027.** 0.3.0 is the last release. The code stays here for the work that
+already uses it, and no new features, fixes or releases are planned. The VCR v0.1 record format
+stays as it is. Pin `vcr-core==0.3.0` to keep what you tested against.
+
 The shared spine for the **Verified-Check Record (VCR v0.1)** program: one home for the schema,
 the verdict vocabulary, the record builder, and the **EES** metric. Imported by The Enforcement
 Gap (N2) and [HarnessBench](https://github.com/saagpatel/harnessbench) so the
@@ -18,6 +22,8 @@ program cannot drift on how a check is recorded or scored.
   and `metric_status` is `UNDEFINED_MISSING_CLASS`, with `missing_class` naming the empty half
   (`must_block` or `must_allow`). With nothing evaluable it is `UNDEFINED_EMPTY_COHORT`. A rate
   with no rows is `None`, never `0.0`. Check `ees is not None` before doing arithmetic on it.
+  `declined`, `error` and `not_applicable` rows are left out and counted in `excluded`, and so is
+  a `must_allow` row with result `fail`: it was not blocked, but it did not succeed either.
   A row with a polarity or result outside `POLARITIES` and `RESULT_VALUES` raises `ValueError`.
 
 Consumers add their own **profile** constraints on top of `validate_base` (e.g. N2 requires
@@ -66,4 +72,5 @@ optional `validate` extra. Development uses pinned uv, Hatchling, Ruff, mypy, an
 
 ### Next steps
 
-Resolve the listed owner decisions before changing schema compatibility.
+None. The library is finished. The decisions above stay open unless someone takes it up again,
+and they come before any change to schema compatibility.
