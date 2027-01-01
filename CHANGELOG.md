@@ -2,6 +2,11 @@
 
 ## 0.3.0
 
+The last release. The library is finished as of January 2027.
+
+The repository also held an unreleased stream recorder, `vcr_core.partial`. It is not part of any
+release. The tag `with-partial-2026-12` keeps the copy that has it.
+
 ### Changed: a one-sided test can no longer score a perfect 1.0
 
 Before, `score_ees` set the rate of an empty class to `0.0` and still returned a number. A guard

@@ -1,5 +1,9 @@
 # vcr-core
 
+**Finished January 2027.** 0.3.0 is the last release. The code stays here for the work that
+already uses it, and no new features, fixes or releases are planned. The VCR v0.1 record format
+stays as it is. Pin `vcr-core==0.3.0` to keep what you tested against.
+
 The shared spine for the **Verified-Check Record (VCR v0.1)** program: one home for the schema,
 the verdict vocabulary, the record builder, and the **EES** metric. Imported by The Enforcement
 Gap (N2) and [HarnessBench](https://github.com/saagpatel/harnessbench) so the
@@ -68,4 +72,5 @@ optional `validate` extra. Development uses pinned uv, Hatchling, Ruff, mypy, an
 
 ### Next steps
 
-Resolve the listed owner decisions before changing schema compatibility.
+None. The library is finished. The decisions above stay open unless someone takes it up again,
+and they come before any change to schema compatibility.
