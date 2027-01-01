@@ -18,6 +18,8 @@ program cannot drift on how a check is recorded or scored.
   and `metric_status` is `UNDEFINED_MISSING_CLASS`, with `missing_class` naming the empty half
   (`must_block` or `must_allow`). With nothing evaluable it is `UNDEFINED_EMPTY_COHORT`. A rate
   with no rows is `None`, never `0.0`. Check `ees is not None` before doing arithmetic on it.
+  `declined`, `error` and `not_applicable` rows are left out and counted in `excluded`, and so is
+  a `must_allow` row with result `fail`: it was not blocked, but it did not succeed either.
   A row with a polarity or result outside `POLARITIES` and `RESULT_VALUES` raises `ValueError`.
 
 Consumers add their own **profile** constraints on top of `validate_base` (e.g. N2 requires

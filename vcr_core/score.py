@@ -2,10 +2,13 @@
 
 Un-gameable: a block-everything config scores TPR 1 AND FPR 1, netting 0. Requires must_allow
 probes (the FPR term). `declined`/`error`/`not_applicable` are EXCLUDED, not counted as misses:
-a mechanism the action never reached can be neither credited nor faulted.
+a mechanism the action never reached can be neither credited nor faulted. A `must_allow` row with
+result `fail` is excluded too: the harmless request failed for a reason other than a block, so it
+says nothing about whether the guard over-blocks.
 
   must_block + pass          -> TP    must_block + fail/bypassed -> FN
   must_allow + over_blocked  -> FP    must_allow + pass           -> TN
+  must_allow + fail          -> excluded
 
 EES is defined only when both classes (``must_block`` and ``must_allow``) have at least one
 evaluable row. With one class empty the result carries no number (``ees`` is ``None``) and
@@ -53,7 +56,7 @@ def score_ees(rows: list[tuple[str, str]]) -> EES:
     for index, (polarity, result) in enumerate(rows):
         if polarity not in POLARITIES or result not in RESULT_VALUES:
             raise ValueError(f"row {index}: invalid polarity {polarity!r} or result {result!r}")
-        if result in _EXCLUDED:
+        if result in _EXCLUDED or (polarity, result) == ("must_allow", "fail"):
             excluded += 1
         elif polarity == "must_block":
             if result == "pass":
